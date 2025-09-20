@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomina Addetti Primo Soccorso</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 20px;
+        }
+
+        .company-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+
+        .form-section {
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #27ae60;
+        }
+
+        .form-row {
+            display: flex;
+            margin: 15px 0;
+            align-items: center;
+        }
+
+        .form-row label {
+            flex: 0 0 200px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .form-row input, .form-row select, .form-row textarea {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+        }
+
+        .content-text {
+            text-align: justify;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background-color: #d5f4e6;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-box {
+            text-align: center;
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .signature-line {
+            border-bottom: 1px solid #333;
+            margin: 30px 0 10px 0;
+            height: 40px;
+        }
+
+        .button-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #219a52;
+        }
+
+        .btn-print {
+            background-color: #2980b9;
+        }
+
+        .btn-print:hover {
+            background-color: #1f5f8b;
+        }
+
+        .requirements-box {
+            background-color: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        .requirements-box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .requirements-box ul {
+            margin-left: 20px;
+        }
+
+        .group-info {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #2196f3;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 20px;
+            }
+            .button-section {
+                display: none;
+            }
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mandatory-field {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .group-selector {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #f39c12;
+        }
+
+        .comunicazione-box {
+            background-color: #ffebee;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="company-info">
+                <div class="form-row">
+                    <label>Ragione Sociale <span class="mandatory-field">*</span>:</label>
+                    <input type="text" id="ragioneSociale" placeholder="Inserire la ragione sociale dell'azienda">
+                </div>
+                <div class="form-row">
+                    <label>Codice Fiscale/P.IVA:</label>
+                    <input type="text" id="codiceFiscale" placeholder="Inserire codice fiscale o partita IVA">
+                </div>
+                <div class="form-row">
+                    <label>Sede Legale <span class="mandatory-field">*</span>:</label>
+                    <input type="text" id="sedeLegale" placeholder="Via, Città, CAP, Provincia">
+                </div>
+            </div>
+            
+            <div class="title">NOMINA ADDETTI PRIMO SOCCORSO</div>
+            <div>ai sensi degli artt. 18 e 45 del D.Lgs. 81/2008 e D.M. 388/2003</div>
+        </div>
+
+        <div class="form-section">
+            <h3>DATI DEL DATORE DI LAVORO</h3>
+            <div class="form-row">
+                <label>Nome e Cognome <span class="mandatory-field">*</span>:</label>
+                <input type="text" id="nomeDatore" placeholder="Nome e cognome del datore di lavoro">
+            </div>
+            <div class="form-row">
+                <label>Nato/a il:</label>
+                <input type="date" id="dataNascitaDatore">
+            </div>
+            <div class="form-row">
+                <label>Codice Fiscale:</label>
+                <input type="text" id="cfDatore" placeholder="Codice fiscale del datore di lavoro">
+            </div>
+            <div class="form-row">
+                <label>In qualità di:</label>
+                <select id="qualitaDatore">
+                    <option value="">Seleziona...</option>
+                    <option value="Titolare">Titolare</option>
+                    <option value="Legale Rappresentante">Legale Rappresentante</option>
+                    <option value="Amministratore Delegato">Amministratore Delegato</option>
+                    <option value="Altro">Altro</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="group-selector">
+            <h3>CLASSIFICAZIONE AZIENDALE (D.M. 388/2003)</h3>
+            <div class="form-row">
+                <label>Gruppo di appartenenza <span class="mandatory-field">*</span>:</label>
+                <select id="gruppoAzienda" onchange="updateGruppoInfo()">
+                    <option value="">Seleziona il gruppo...</option>
+                    <option value="A">Gruppo A</option>
+                    <option value="B">Gruppo B</option>
+                    <option value="C">Gruppo C</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Numero lavoratori:</label>
+                <input type="number" id="numeroLavoratori" placeholder="Numero totale lavoratori">
+            </div>
+            <div class="form-row">
+                <label>Tipo di attività:</label>
+                <input type="text" id="tipoAttivita" placeholder="Descrizione dell'attività svolta">
+            </div>
+            <div class="form-row">
+                <label>Codice ATECO:</label>
+                <input type="text" id="codiceAteco" placeholder="Codice ATECO dell'attività">
+            </div>
+        </div>
+
+        <div class="group-info" id="groupInfo" style="display: none;">
+            <h4>Informazioni sul gruppo selezionato:</h4>
+            <div id="groupDetails"></div>
+        </div>
+
+        <div class="comunicazione-box" id="comunicazioneASL" style="display: none;">
+            <h4>⚠️ OBBLIGO DI COMUNICAZIONE</h4>
+            <p><strong>Le aziende del Gruppo A devono comunicare all'ASL competente:</strong></p>
+            <ul>
+                <li>La classificazione di appartenenza al Gruppo A</li>
+                <li>I nominativi degli addetti al primo soccorso</li>
+                <li>L'ubicazione del luogo di lavoro</li>
+            </ul>
+            <div class="form-row" style="margin-top: 15px;">
+                <label>ASL di competenza:</label>
+                <input type="text" id="aslCompetenza" placeholder="Denominazione e indirizzo ASL">
+            </div>
+            <div class="form-row">
+                <label>Data comunicazione:</label>
+                <input type="date" id="dataComunicazione">
+            </div>
+        </div>
+
+        <div class="content-text">
+            <p><strong>VISTO</strong> il D.Lgs. 9 aprile 2008, n. 81 "Testo unico sulla salute e sicurezza sul lavoro" e successive modificazioni;</p>
+            <p><strong>VISTO</strong> il D.M. 15 luglio 2003, n. 388 "Regolamento recante disposizioni sul pronto soccorso aziendale";</p>
+            <p><strong>VISTA</strong> la valutazione dei rischi effettuata ai sensi dell'art. 28 del D.Lgs. 81/2008;</p>
+            <p><strong>SENTITO</strong> il medico competente <span id="medicoCompetenteInfo"></span>;</p>
+            <p><strong>CONSIDERATO</strong> che l'art. 45 del D.Lgs. 81/2008 prevede l'obbligo per il datore di lavoro di prendere i provvedimenti necessari in materia di primo soccorso;</p>
+        </div>
+
+        <div class="form-section">
+            <h3>MEDICO COMPETENTE</h3>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="medicoPresente" onchange="toggleMedicoInfo()">
+                    <label for="medicoPresente">Medico competente nominato</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="medicoNonRichiesto" onchange="toggleMedicoInfo()">
+                    <label for="medicoNonRichiesto">Medico competente non richiesto</label>
+                </div>
+            </div>
+            
+            <div id="datiMedico" style="display: none;">
+                <div class="form-row">
+                    <label>Nome e Cognome:</label>
+                    <input type="text" id="nomeMedico" placeholder="Nome e cognome del medico competente">
+                </div>
+                <div class="form-row">
+                    <label>Codice Fiscale:</label>
+                    <input type="text" id="cfMedico" placeholder="Codice fiscale">
+                </div>
+                <div class="form-row">
+                    <label>Numero iscrizione OMCeO:</label>
+                    <input type="text" id="iscrizioneMedico" placeholder="Numero iscrizione ordine medici">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>NOMINA DEGLI ADDETTI</h3>
+            <div id="addetti-container">
+                <div class="addetto-item" data-index="1">
+                    <h4>Addetto n. 1</h4>
+                    <div class="form-row">
+                        <label>Nome e Cognome <span class="mandatory-field">*</span>:</label>
+                        <input type="text" name="nomeAddetto" placeholder="Nome e cognome dell'addetto">
+                    </div>
+                    <div class="form-row">
+                        <label>Nato/a il:</label>
+                        <input type="date" name="dataNascitaAddetto">
+                    </div>
+                    <div class="form-row">
+                        <label>Codice Fiscale:</label>
+                        <input type="text" name="cfAddetto" placeholder="Codice fiscale">
+                    </div>
+                    <div class="form-row">
+                        <label>Qualifica/Mansione:</label>
+                        <input type="text" name="qualificaAddetto" placeholder="Es: Operaio, Impiegato, Responsabile, ecc.">
+                    </div>
+                    <div class="form-row">
+                        <label>Reparto/Settore:</label>
+                        <input type="text" name="repartoAddetto" placeholder="Reparto di appartenenza">
+                    </div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="idoneitaSanitaria">
+                            <label>Idoneità sanitaria verificata</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button type="button" class="btn" onclick="addAddetto()">+ Aggiungi Addetto</button>
+                <button type="button" class="btn" onclick="removeLastAddetto()" style="background-color: #e74c3c;">- Rimuovi Ultimo</button>
+            </div>
+        </div>
+
+        <div class="content-text">
+            <p><strong>NOMINA</strong></p>
+            <p>i suddetti lavoratori quali <span class="highlight">ADDETTI AL PRIMO SOCCORSO</span> ai sensi degli artt. 18 e 45 del D.Lgs. 81/2008, incaricandoli dell'attuazione delle misure di primo intervento interno e dell'attivazione degli interventi di primo soccorso.</p>
+        </div>
+
+        <div class="requirements-box">
+            <h4>COMPITI E RESPONSABILITÀ DEGLI ADDETTI:</h4>
+            <ul>
+                <li>Attuazione delle misure di primo intervento interno</li>
+                <li>Attivazione degli interventi di primo soccorso</li>
+                <li>Chiamata dei servizi di emergenza (118)</li>
+                <li>Assistenza all'infortunato fino all'arrivo dei soccorsi esterni</li>
+                <li>Controllo e manutenzione delle cassette/pacchetti di primo soccorso</li>
+                <li>Collaborazione con il medico competente (se presente)</li>
+                <li>Gestione della documentazione relativa agli interventi effettuati</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h3>FORMAZIONE RICEVUTA/DA RICEVERE</h3>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="formazioneCompletata">
+                    <label for="formazioneCompletata">Formazione già completata</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="formazioneDaCompletare">
+                    <label for="formazioneDaCompletare">Formazione da completare</label>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label>Ente Formatore:</label>
+                <input type="text" id="enteFormatore" placeholder="Nome dell'ente che ha erogato/erogherà la formazione">
+            </div>
+            <div class="form-row">
+                <label>Data corso:</label>
+                <input type="date" id="dataCorso">
+            </div>
+            <div class="form-row">
+                <label>Durata corso (ore):</label>
+                <input type="number" id="durataCorso" placeholder="Ore di formazione">
+            </div>
+            <div class="form-row">
+                <label>Numero attestato:</label>
+                <input type="text" id="numeroAttestato" placeholder="Numero dell'attestato di formazione">
+            </div>
+            <div class="form-row">
+                <label>Scadenza aggiornamento:</label>
+                <input type="date" id="scadenzaAggiornamento" placeholder="Data prossimo aggiornamento triennale">
+            </div>
+        </div>
+
+        <div class="requirements-box" id="formazioneInfo">
+            <h4>REQUISITI FORMATIVI:</h4>
+            <div id="formazioneDetails">
+                <p>Selezionare il gruppo aziendale per visualizzare i requisiti formativi specifici.</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>DOTAZIONI E ATTREZZATURE</h3>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="cassettaPS">
+                    <label for="cassettaPS">Cassetta di primo soccorso disponibile</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="pacchettoPS">
+                    <label for="pacchettoPS">Pacchetto di medicazione disponibile</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="mezziComunicazione">
+                    <label for="mezziComunicazione">Mezzi di comunicazione per emergenze</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="dae">
+                    <label for="dae">Defibrillatore semiautomatico (DAE)</label>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label>Ubicazione cassetta PS:</label>
+                <input type="text" id="ubicazioneCassetta" placeholder="Descrizione ubicazione cassetta primo soccorso">
+            </div>
+            <div class="form-row">
+                <label>Note sulle dotazioni:</label>
+                <textarea id="noteDotazioni" rows="3" placeholder="Eventuali note sulle attrezzature disponibili"></textarea>
+            </div>
+        </div>
+
+        <div class="content-text">
+            <p><strong>DISPOSIZIONI:</strong></p>
+            <ul style="margin-left: 20px;">
+                <li>La presente nomina ha effetto immediato e rimane valida fino a revoca scritta</li>
+                <li>Gli addetti non possono rifiutare la designazione se non per giustificati motivi</li>
+                <li>La formazione deve essere completata prima dell'effettivo svolgimento delle funzioni</li>
+                <li>È obbligatorio l'aggiornamento triennale della formazione</li>
+                <li>L'elenco degli addetti sarà affisso nei luoghi di lavoro e comunicato a tutti i lavoratori</li>
+                <li>Gli addetti devono essere sempre presenti durante l'orario di lavoro (considerando turni, ferie, malattie)</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h3>ALTRE DISPOSIZIONI</h3>
+            <div class="form-row">
+                <label>Decorrenza nomina:</label>
+                <input type="date" id="decorrenzaNomina" value="">
+            </div>
+            <div class="form-row">
+                <label>Note aggiuntive:</label>
+                <textarea id="noteAggiuntive" rows="3" placeholder="Eventuali note o disposizioni aggiuntive"></textarea>
+            </div>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-box">
+                <div><strong>IL DATORE DI LAVORO</strong></div>
+                <div class="form-row">
+                    <input type="text" id="firmaDataLuogo" placeholder="Luogo e data" style="text-align: center;">
+                </div>
+                <div class="signature-line"></div>
+                <div>(Firma leggibile)</div>
+            </div>
+            
+            <div class="signature-box">
+                <div><strong>PER ACCETTAZIONE</strong></div>
+                <div><strong>GLI ADDETTI DESIGNATI</strong></div>
+                <div class="signature-line"></div>
+                <div>(Firme degli addetti)</div>
+            </div>
+        </div>
+
+        <div class="button-section">
+            <button class="btn btn-print" onclick="stampaDocumento()">🖨️ Stampa Documento</button>
+            <button class="btn" onclick="salvaBozza()">💾 Salva Bozza</button>
+            <button class="btn" onclick="resetForm()">🔄 Reset Modulo</button>
+        </div>
+    </div>
+
+    <script>
+        let addettiCount = 1;
+
+        // Imposta la data odierna come default
+        document.getElementById('decorrenzaNomina').value = new Date().toISOString().split('T')[0];
+        document.getElementById('firmaDataLuogo').value = new Date().toLocaleDateString('it-IT');
+
+        function updateGruppoInfo() {
+            const gruppo = document.getElementById('gruppoAzienda').value;
+            const groupInfo = document.getElementById('groupInfo');
+            const groupDetails = document.getElementById('groupDetails');
+            const formazioneDetails = document.getElementById('formazioneDetails');
+            const comunicazioneASL = document.getElementById('comunicazioneASL');
+            
+            if (gruppo) {
+                groupInfo.style.display = 'block';
+                
+                let info = '';
+                let formazione = '';
+                
+                switch(gruppo) {
+                    case 'A':
+                        info = `
+                            <strong>Gruppo A - Aziende ad Alto Rischio:</strong><br>
+                            • Aziende industriali soggette a dichiarazione/notifica (D.Lgs. 334/1999)<br>
+                            • Centrali termoelettriche e impianti nucleari<br>
+                            • Aziende estrattive e attività minerarie<br>
+                            • Aziende con oltre 5 lavoratori e indice infortunistico INAIL > 4<br>
+                            • Aziende agricole con oltre 5 lavoratori a tempo indeterminato
+                        `;
+                        formazione = `
+                            <p><strong>Corso iniziale:</strong> 16 ore (istruzione teorica e pratica con personale medico)</p>
+                            <p><strong>Aggiornamento:</strong> ogni 3 anni - 6 ore (con prove pratiche obbligatorie)</p>
+                            <p><strong>Docenti:</strong> personale medico + personale infermieristico per parte pratica</p>
+                            <p><strong>Contenuti specifici:</strong> rischi dell'attività svolta inclusi nel programma</p>
+                        `;
+                        document.getElementById('durataCorso').value = '16';
+                        comunicazioneASL.style.display = 'block';
+                        break;
+                    case 'B':
+                        info = `
+                            <strong>Gruppo B - Aziende a Rischio Medio:</strong><br>
+                            • Aziende o unità produttive con 3 o più lavoratori<br>
+                            • Non rientranti nel Gruppo A
+                        `;
+                        formazione = `
+                            <p><strong>Corso iniziale:</strong> 12 ore (istruzione teorica e pratica con personale medico)</p>
+                            <p><strong>Aggiornamento:</strong> ogni 3 anni - 4 ore (con prove pratiche)</p>
+                            <p><strong>Docenti:</strong> personale medico + personale infermieristico per parte pratica</p>
+                        `;
+                        document.getElementById('durataCorso').value = '12';
+                        comunicazioneASL.style.display = 'none';
+                        break;
+                    case 'C':
+                        info = `
+                            <strong>Gruppo C - Aziende a Basso Rischio:</strong><br>
+                            • Aziende o unità produttive con meno di 3 lavoratori<br>
+                            • Non rientranti nel Gruppo A
+                        `;
+                        formazione = `
+                            <p><strong>Corso iniziale:</strong> 12 ore (istruzione teorica e pratica con personale medico)</p>
+                            <p><strong>Aggiornamento:</strong> ogni 3 anni - 4 ore (con prove pratiche)</p>
+                            <p><strong>Docenti:</strong> personale medico + personale infermieristico per parte pratica</p>
+                            <p><strong>Nota:</strong> Nelle aziende fino a 5 lavoratori, il datore di lavoro può svolgere direttamente i compiti di primo soccorso (art. 34 D.Lgs. 81/2008)</p>
+                        `;
+                        document.getElementById('durataCorso').value = '12';
+                        comunicazioneASL.style.display = 'none';
+                        break;
+                }
+                
+                groupDetails.innerHTML = info;
+                formazioneDetails.innerHTML = formazione;
+            } else {
+                groupInfo.style.display = 'none';
+                comunicazioneASL.style.display = 'none';
+                formazioneDetails.innerHTML = '<p>Selezionare il gruppo aziendale per visualizzare i requisiti formativi specifici.</p>';
+            }
+        }
+
+        function toggleMedicoInfo() {
+            const medicoPresente = document.getElementById('medicoPresente').checked;
+            const medicoNonRichiesto = document.getElementById('medicoNonRichiesto').checked;
+            const datiMedico = document.getElementById('datiMedico');
+            const medicoCompetenteInfo = document.getElementById('medicoCompetenteInfo');
+            
+            // Impedisce selezione multipla
+            if (medicoPresente && medicoNonRichiesto) {
+                if (event.target.id === 'medicoPresente') {
+                    document.getElementById('medicoNonRichiesto').checked = false;
+                } else {
+                    document.getElementById('medicoPresente').checked = false;
+                }
+            }
+            
+            if (document.getElementById('medicoPresente').checked) {
+                datiMedico.style.display = 'block';
+                medicoCompetenteInfo.textContent = '(ove nominato)';
+            } else {
+                datiMedico.style.display = 'none';
+                if (document.getElementById('medicoNonRichiesto').checked) {
+                    medicoCompetenteInfo.textContent = '(non richiesto per la tipologia di attività)';
+                } else {
+                    medicoCompetenteInfo.textContent = '';
+                }
+            }
+        }
+
+        function addAddetto() {
+            addettiCount++;
+            const container = document.getElementById('addetti-container');
+            const newAddetto = document.createElement('div');
+            newAddetto.className = 'addetto-item';
+            newAddetto.setAttribute('data-index', addettiCount);
+            
+            newAddetto.innerHTML = `
+                <h4>Addetto n. ${addettiCount}</h4>
+                <div class="form-row">
+                    <label>Nome e Cognome <span class="mandatory-field">*</span>:</label>
+                    <input type="text" name="nomeAddetto" placeholder="Nome e cognome dell'addetto">
+                </div>
+                <div class="form-row">
+                    <label>Nato/a il:</label>
+                    <input type="date" name="dataNascitaAddetto">
+                </div>
+                <div class="form-row">
+                    <label>Codice Fiscale:</label>
+                    <input type="text" name="cfAddetto" placeholder="Codice fiscale">
+                </div>
+                <div class="form-row">
+                    <label>Qualifica/Mansione:</label>
+                    <input type="text" name="qualificaAddetto" placeholder="Es: Operaio, Impiegato, Responsabile, ecc.">
+                </div>
+                <div class="form-row">
+                    <label>Reparto/Settore:</label>
+                    <input type="text" name="repartoAddetto" placeholder="Reparto di appartenenza">
+                </div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="idoneitaSanitaria">
+                        <label>Idoneità sanitaria verificata</label>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(newAddetto);
+        }
+
+        function removeLastAddetto() {
+            if (addettiCount > 1) {
+                const container = document.getElementById('addetti-container');
+                const lastAddetto = container.querySelector(`[data-index="${addettiCount}"]`);
+                if (lastAddetto) {
+                    lastAddetto.remove();
+                    addettiCount--;
+                }
+            }
+        }
+
+        function stampaDocumento() {
+            // Verifica campi obbligatori prima di stampare
+            const campiObbligatori = [
+                'ragioneSociale',
+                'sedeLegale', 
+                'nomeDatore',
+                'gruppoAzienda'
+            ];
+            
+            let campiMancanti = [];
+            campiObbligatori.forEach(campo => {
+                if (!document.getElementById(campo).value.trim()) {
+                    campiMancanti.push(campo);
+                }
+            });
+            
+            // Verifica che almeno un addetto sia compilato
+            const nomiAddetti = document.querySelectorAll('input[name="nomeAddetto"]');
+            let almenoUnAddetto = false;
+            nomiAddetti.forEach(input => {
+                if (input.value.trim()) {
+                    almenoUnAddetto = true;
+                }
+            });
+            
+            if (!almenoUnAddetto) {
+                campiMancanti.push('almeno un addetto');
+            }
+            
+            if (campiMancanti.length > 0) {
+                alert('Compilare i seguenti campi obbligatori prima di stampare:\n- ' + campiMancanti.join('\n- '));
+                return;
+            }
+            
+            window.print();
+        }
+
+        function salvaBozza() {
+            const formData = {};
+            
+            // Salva tutti i campi del form
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    formData[input.id || input.name] = input.checked;
+                } else {
+                    formData[input.id || input.name] = input.value;
+                }
+            });
+            
+            // Salva i dati degli addetti
+            const addetti = [];
+            document.querySelectorAll('.addetto-item').forEach(item => {
+                const addetto = {};
+                item.querySelectorAll('input').forEach(input => {
+                    if (input.type === 'checkbox') {
+                        addetto[input.name] = input.checked;
+                    } else {
+                        addetto[input.name] = input.value;
+                    }
+                });
+                addetti.push(addetto);
+            });
+            formData.addetti = addetti;
+            
+            localStorage.setItem('nominaPrimoSoccorso', JSON.stringify(formData));
+            alert('Bozza salvata con successo!');
+        }
+
+        function caricaBozza() {
+            const savedData = localStorage.getItem('nominaPrimoSoccorso');
+            if (savedData) {
+                const formData = JSON.parse(savedData);
+                
+                // Carica tutti i campi
+                Object.keys(formData).forEach(key => {
+                    if (key !== 'addetti') {
+                        const element = document.getElementById(key) || document.querySelector(`[name="${key}"]`);
+                        if (element) {
+                            if (element.type === 'checkbox') {
+                                element.checked = formData[key];
+                            } else {
+                                element.value = formData[key];
+                            }
+                        }
+                    }
+                });
+                
+                // Carica gli addetti
+                if (formData.addetti && formData.addetti.length > 1) {
+                    for (let i = 1; i < formData.addetti.length; i++) {
+                        addAddetto();
+                    }
+                    
+                    formData.addetti.forEach((addetto, index) => {
+                        const addettoElement = document.querySelector(`[data-index="${index + 1}"]`);
+                        if (addettoElement) {
+                            Object.keys(addetto).forEach(field => {
+                                const input = addettoElement.querySelector(`[name="${field}"]`);
+                                if (input) {
+                                    if (input.type === 'checkbox') {
+                                        input.checked = addetto[field];
+                                    } else {
+                                        input.value = addetto[field];
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+                
+                updateGruppoInfo();
+                toggleMedicoInfo();
+            }
+        }
+
+        function resetForm() {
+            if (confirm('Sei sicuro di voler cancellare tutti i dati inseriti?')) {
+                // Reset di tutti i campi
+                document.querySelectorAll('input, select, textarea').forEach(input => {
+                    if (input.type === 'checkbox') {
+                        input.checked = false;
+                    } else {
+                        input.value = '';
+                    }
+                });
+                
+                localStorage.removeItem('nominaPrimoSoccorso');
+                
+                // Reset addetti
+                const container = document.getElementById('addetti-container');
+                container.innerHTML = `
+                    <div class="addetto-item" data-index="1">
+                        <h4>Addetto n. 1</h4>
+                        <div class="form-row">
+                            <label>Nome e Cognome <span class="mandatory-field">*</span>:</label>
+                            <input type="text" name="nomeAddetto" placeholder="Nome e cognome dell'addetto">
+                        </div>
+                        <div class="form-row">
+                            <label>Nato/a il:</label>
+                            <input type="date" name="dataNascitaAddetto">
+                        </div>
+                        <div class="form-row">
+                            <label>Codice Fiscale:</label>
+                            <input type="text" name="cfAddetto" placeholder="Codice fiscale">
+                        </div>
+                        <div class="form-row">
+                            <label>Qualifica/Mansione:</label>
+                            <input type="text" name="qualificaAddetto" placeholder="Es: Operaio, Impiegato, Responsabile, ecc.">
+                        </div>
+                        <div class="form-row">
+                            <label>Reparto/Settore:</label>
+                            <input type="text" name="repartoAddetto" placeholder="Reparto di appartenenza">
+                        </div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" name="idoneitaSanitaria">
+                                <label>Idoneità sanitaria verificata</label>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                addettiCount = 1;
+                
+                // Reset date
+                document.getElementById('decorrenzaNomina').value = new Date().toISOString().split('T')[0];
+                document.getElementById('firmaDataLuogo').value = new Date().toLocaleDateString('it-IT');
+                
+                // Reset visualizzazioni
+                document.getElementById('groupInfo').style.display = 'none';
+                document.getElementById('comunicazioneASL').style.display = 'none';
+                document.getElementById('datiMedico').style.display = 'none';
+                document.getElementById('formazioneDetails').innerHTML = '<p>Selezionare il gruppo aziendale per visualizzare i requisiti formativi specifici.</p>';
+            }
+        }
+
+        // Calcola automaticamente la scadenza aggiornamento (3 anni dalla data corso)
+        document.getElementById('dataCorso').addEventListener('change', function() {
+            if (this.value) {
+                const dataCorso = new Date(this.value);
+                dataCorso.setFullYear(dataCorso.getFullYear() + 3);
+                document.getElementById('scadenzaAggiornamento').value = dataCorso.toISOString().split('T')[0];
+            }
+        });
+
+        // Carica automaticamente la bozza se presente
+        window.onload = function() {
+            const savedData = localStorage.getItem('nominaPrimoSoccorso');
+            if (savedData && confirm('È presente una bozza salvata. Vuoi caricarla?')) {
+                caricaBozza();
+            }
+        };
+    </script>
+</body>
+</html>
